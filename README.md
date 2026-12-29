@@ -70,6 +70,8 @@ some.
 | `:members` | Ordered list of `%{name: ..., url: ..., feed: ...}` maps. |
 | `:previous`, `:next`, `:random` | Override the resolved navigation links. |
 
+Only `http` and `https` links are kept; any other URL scheme is dropped.
+
 ## Using the rings in templates
 
 The extension puts the rings in the site token as `@site[:webrings]`. Each ring
@@ -86,7 +88,9 @@ is a `TableauWebring.Ring` struct:
 
 Each ring has `name`, `slug`, `url`, `feed`, `self`, `members`, `previous`,
 `next` and `random`. Members are `TableauWebring.Member` structs with `name`,
-`url`, `feed` and `current` (true for your own site).
+`url`, `feed` and `current` (true for your own site). The fields are the raw
+values from your config, so escape them in templates that don't escape
+automatically (HEEx does).
 
 ## RSS autodiscovery
 
